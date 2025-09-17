@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookMyShow</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #e50914;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    nav {
+      background: #333;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #e50914;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .movie {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    .movie:hover {
+      transform: scale(1.05);
+    }
+    .movie img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .movie-info {
+      padding: 15px;
+      text-align: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 15px;
+      background: #e50914;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background: #b20710;
+    }
+    /* Booking Popup */
+    #booking {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    #booking .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+    }
+    .seats {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      margin: 15px 0;
+    }
+    .seat {
+      width: 35px;
+      height: 35px;
+      background: #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .seat.selected {
+      background: #e50914;
+    }
+  </style>
+</head>
+<body>
+  <header>🎬 BookMyShow</header>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Movies</a>
+    <a href="#">Events</a>
+    <a href="#">Login</a>
+  </nav>
+
+  <div class="container">
+    <div class="movie">
+      <img src="https://via.placeholder.com/300x400" alt="Movie 1">
+      <div class="movie-info">
+        <h3>Movie Title 1</h3>
+        <p>⭐ 4.5/5</p>
+        <button class="btn" onclick="openBooking('Movie Title 1')">Book Now</button>
+      </div>
+    </div>
+    <div class="movie">
+      <img src="https://via.placeholder.com/300x400" alt="Movie 2">
+      <div class="movie-info">
+        <h3>Movie Title 2</h3>
+        <p>⭐ 4.2/5</p>
+        <button class="btn" onclick="openBooking('Movie Title 2')">Book Now</button>
+      </div>
+    </div>
+    <div class="movie">
+      <img src="https://via.placeholder.com/300x400" alt="Movie 3">
+      <div class="movie-info">
+        <h3>Movie Title 3</h3>
+        <p>⭐ 4.0/5</p>
+        <button class="btn" onclick="openBooking('Movie Title 3')">Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Popup -->
+  <div id="booking">
+    <div class="box">
+      <h2 id="movieName">Booking</h2>
+      <div class="seats">
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+        <div class="seat"></div>
+      </div>
+      <button class="btn" onclick="confirmBooking()">Confirm</button>
+      <button class="btn" onclick="closeBooking()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    function openBooking(movie) {
+      document.getElementById("booking").style.display = "flex";
+      document.getElementById("movieName").innerText = "Booking: " + movie;
+    }
+    function closeBooking() {
+      document.getElementById("booking").style.display = "none";
+    }
+    function confirmBooking() {
+      alert("🎉 Your ticket is booked successfully!");
+      closeBooking();
+    }
+    // Seat selection
+    const seats = document.querySelectorAll(".seat");
+    seats.forEach(seat => {
+      seat.addEventListener("click", () => {
+        seat.classList.toggle("selected");
+      });
+    });
+  </script>
+</body>
+</html>
